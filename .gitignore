@@ -1,0 +1,11 @@
+__pycache__/
+.env
+errors/
+.venv/
+auth_files/
+comtrade_source1.py
+free.sql
+test.py
+logs/
+.vscode
+data_files/
