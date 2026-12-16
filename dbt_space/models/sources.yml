@@ -1,0 +1,154 @@
+version: 2
+
+sources:
+
+  - name: dates
+    description: >
+      Source table containing date related data
+
+    schema: raw
+
+    tables:
+      - name: dim_date
+        columns:
+          - name: id
+            data_tests:
+              - not_null
+              - unique
+  
+  - name: mineral
+    description: >
+      Source tables containing critical minerals related data
+
+    schema: raw
+
+    tables:
+      - name: dim_mineral
+        columns:
+          - name: mineral_id
+            data_tests:
+              - not_null
+              - unique
+
+      - name: fact_mineral
+        columns:
+          - name: id
+            data_tests:
+              - not_null 
+              - relationships:
+                  arguments:
+                    to: source('dates', 'dim_date')
+                    field: id
+          
+          - name: mineral_id
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('mineral', 'dim_mineral')
+                    field: mineral_id
+  
+  - name: trade
+    description: >
+      Source tables containing data related to trades
+
+    schema: raw
+
+    tables:
+      - name: dim_cap_imp
+        columns:
+          - name: inv_id
+            data_tests:
+              - not_null
+              - unique
+
+      - name: fact_cap_imp
+        columns:
+          - name: id
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('dates', 'dim_date')
+                    field: id 
+          
+          - name: inv_id
+            data_tests:
+              - not_null 
+              - relationships:
+                  arguments:
+                    to: source('trade', 'dim_cap_imp')
+                    field: inv_id
+
+      - name: fact_trade
+        columns:
+          - name: id
+            data_tests: 
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('dates', 'dim_date')
+                    field: id
+
+      - name: fact_nfx
+        columns:
+          - name: id
+            data_tests: 
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('dates', 'dim_date')
+                    field: id
+
+      - name: fact_cpi
+        columns:
+          - name: id
+            data_tests: 
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('dates', 'dim_date')
+                    field: id
+
+  - name: revenue
+    description: >
+      Source tables related to governmenr revenue.
+
+    schema: raw
+
+    tables:
+      - name: dim_gdp
+        columns:
+          - name: sector_id
+            data_tests:
+              - not_null
+              - unique
+
+      - name: fact_gdp
+        columns:
+          - name: id
+            data_tests: 
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('dates', 'dim_date')
+                    field: id
+          
+          - name: sector_id
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('revenue', 'dim_gdp')
+                    field: sector_id
+
+      - name: fact_fiscal
+        columns:
+          - name: id
+            data_tests: 
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('dates', 'dim_date')
+                    field: id
+
