@@ -14,7 +14,7 @@ def main():
     dim_date = concat_files(date_files)
     dim_date["full_date"] = pd.to_datetime(dim_date["full_date"])
     table_name = "dim_date"
-    schema = "analytics"
+    schema = "raw"
     conflict = ["id"]
 
     if table_exists(engine, table_name, schema):

@@ -19,7 +19,7 @@ url = URL.create(
 )
 
 engine = create_engine(url)
-schema = "analytics"
+schema = "raw"
 
 def table_exists(engine, table_name, schema):
     inspector = inspect(engine)

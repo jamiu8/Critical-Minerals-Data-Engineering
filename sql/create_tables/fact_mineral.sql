@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS analytics.fact_mineral(
+CREATE TABLE IF NOT EXISTS raw.fact_mineral(
     id VARCHAR(15),
     mineral_id INT,
     net_weight_kg DOUBLE PRECISION,
@@ -9,11 +9,11 @@ CREATE TABLE IF NOT EXISTS analytics.fact_mineral(
 
     CONSTRAINT fk_mineral_date
         FOREIGN KEY (id)
-        REFERENCES analytics.dim_date(id),
+        REFERENCES raw.dim_date(id),
         
     CONSTRAINT fk_mineral
         FOREIGN KEY (mineral_id)
-        REFERENCES analytics.dim_mineral(mineral_id),
+        REFERENCES raw.dim_mineral(mineral_id),
         
     CONSTRAINT pk_fact_mineral
         PRIMARY KEY (id, mineral_id)

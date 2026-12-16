@@ -1,11 +1,27 @@
+# Python
 __pycache__/
-.env
-errors/
+*.py[cod]
 .venv/
-auth_files/
+
+# Environment variables and credentials
+.env
+
+# Errors and logs
+errors/
+logs/
+
+# Project-specific files
 comtrade_source1.py
 free.sql
 test.py
-logs/
-.vscode
+auth_files/
+
+# IDE
+.vscode/
+
+# Data
 data_files/
+
+# dbt
+target/
+dbt_packages/

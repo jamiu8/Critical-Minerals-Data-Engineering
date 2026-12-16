@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS analytics.fact_fiscal(
+CREATE TABLE IF NOT EXISTS raw.fact_fiscal(
     id VARCHAR(15),
     year INT,
     ggx_ngn_bn NUMERIC(20, 2),
@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS analytics.fact_fiscal(
 
     CONSTRAINT fk_fiscal
         FOREIGN KEY (id)
-        REFERENCES analytics.dim_date(id),
+        REFERENCES raw.dim_date(id),
 
     CONSTRAINT pk_fiscal
         PRIMARY KEY(id)

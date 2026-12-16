@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS analytics.fact_trade(
+CREATE TABLE IF NOT EXISTS raw.fact_trade(
     id VARCHAR(15),
     imports_ngn_m NUMERIC(20, 2),
     exports_fob_ngn_m NUMERIC (20, 2),
@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS analytics.fact_trade(
 
     CONSTRAINT fk_fact_trade
         FOREIGN KEY (id)
-        REFERENCES analytics.dim_date(id),
+        REFERENCES raw.dim_date(id),
 
     CONSTRAINT pk_fact_trade
         PRIMARY KEY(id)
