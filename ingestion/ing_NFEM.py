@@ -1,7 +1,7 @@
 import pandas as pd
 import logging
 from sqlalchemy import Numeric
-from utils.common import year, year_month, date_files, concat_files, merge_datefiles, generate_hash
+from utils.common import year, year_month, date_files, concat_files, merge_datefiles, generate_hash, convert_decimal
 from utils.db_conn import engine, schema, table_has_data, execute_sql_file, df_to_sql
 from utils.logging_config import setup_logging
 
@@ -9,7 +9,7 @@ logger = logging.getLogger("NFX")
 
 def main():
     logger.info("Starting exchange rate ingestion.")
-    cbnfx = pd.read_excel(f"./data_files/CBN/ExchRateByCurrency_{year_month}.xlsx")
+    cbnfx = pd.read_excel(f"./data_files/CBN/ExchRateByCurrency_2026-11.xlsx")
     date = concat_files(date_files)
     logger.info("Loaded CBN exchange rate data. Rows: %s.", len(cbnfx))
 
@@ -28,7 +28,11 @@ def main():
     fact_table = "fact_nfx"
     fact_conflict = ["id"]
     fact_update = ["rate_ngn_usd", "close", "record_hash"]
-    fact_dtype = None
+    detype = ["rate_ngn_usd", "close"]
+    fact_dtype = {
+            "rate_ngn_usd": Numeric(20, 2),
+            "close": Numeric(20, 2)
+    }
     fact_path = "./sql/create_tables/fact_nfx.sql"
 
     logger.info("Creating or verifying exchange rate fact table.")
@@ -38,13 +42,14 @@ def main():
         logger.info("Exchange rate fact table already contains data.")
         cbnfx = merge_datefiles(cbnfx, date)
         cbnfx.drop_duplicates(subset=["id"], inplace=True)
-        cbnfx = cbnfx[["id", "rate_ngn_usd", "close"]]
-        cbnfx = cbnfx[cbnfx["id"].str.contains(str(year), na=False)]
+        cbnfx["year"] = cbnfx["id"].str[-4:].astype(int)
+        cbnfx = cbnfx[["id", "year", "rate_ngn_usd", "close"]]
+        cbnfx = cbnfx[cbnfx["year"] == year]
         cbnfx["record_hash"] = cbnfx.apply(
             lambda row: generate_hash(row, hash_cols),
             axis=1
         )
-
+        fact_nfx = convert_decimal(cbnfx, detype)
         logger.info("Prepared current-year exchange rate records. Rows: %s.", len(cbnfx))
 
         loaded = df_to_sql(
@@ -77,7 +82,9 @@ def main():
 
         fact_nfx = merge_datefiles(fact_nfx, date)
         fact_nfx.drop_duplicates(subset=["id"], inplace=True)
-        fact_nfx = fact_nfx[["id", "rate_ngn_usd", "close"]]
+        fact_nfx["year"] = fact_nfx["id"].str[-4:].astype(int)
+        fact_nfx = fact_nfx[["id", "year", "rate_ngn_usd", "close"]]
+        fact_nfx = convert_decimal(fact_nfx, detype)
         logger.info("Prepared combined historical and CBN exchange rate data. Rows: %s.", len(fact_nfx))
 
         fact_nfx["record_hash"] = fact_nfx.apply(

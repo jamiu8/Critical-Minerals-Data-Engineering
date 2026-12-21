@@ -1,7 +1,8 @@
 CREATE TABLE IF NOT EXISTS raw.fact_nfx(
     id VARCHAR(15),
-    rate_ngn_usd DOUBLE PRECISION,
-    close DOUBLE PRECISION,
+    year INT,
+    rate_ngn_usd NUMERIC(20, 2),
+    close NUMERIC(20, 2),
     record_hash TEXT,
 
     CONSTRAINT fk_fact_nfx
