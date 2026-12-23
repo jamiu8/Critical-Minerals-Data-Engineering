@@ -9,7 +9,7 @@ logger = logging.getLogger("NFX")
 
 def main():
     logger.info("Starting exchange rate ingestion.")
-    cbnfx = pd.read_excel(f"./data_files/CBN/ExchRateByCurrency_2026-11.xlsx")
+    cbnfx = pd.read_excel(f"./data_files/CBN/ExchRateByCurrency_{year_month}.xlsx")
     date = concat_files(date_files)
     logger.info("Loaded CBN exchange rate data. Rows: %s.", len(cbnfx))
 

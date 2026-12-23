@@ -22,8 +22,8 @@ SELECT
     f.ggx_ngn_bn,
     f.ggr_ngn_bn,
     nf.avg_rate,
-    {{ convert_usd('f.ggr_ngn_bn', 'nf.avg_rate') }} AS ggr_usd_m,
-    {{ convert_usd('f.ggx_ngn_bn', 'nf.avg_rate') }} AS ggx_usd_m,
+    {{ convert_usd_b('f.ggr_ngn_bn', 'nf.avg_rate') }} AS ggr_usd_m,
+    {{ convert_usd_b('f.ggx_ngn_bn', 'nf.avg_rate') }} AS ggx_usd_m,
     f.record_hash
 FROM {{ source('revenue', 'fact_fiscal') }} AS f
 LEFT JOIN latest_nfx AS nf

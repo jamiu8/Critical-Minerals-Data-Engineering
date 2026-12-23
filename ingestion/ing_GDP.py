@@ -108,8 +108,6 @@ def main():
         "gdp_ngn_m": Numeric(20, 2)
     }
     fact_path = "./sql/create_tables/fact_gdp.sql"
-
-    logger.info("Creating GDP dimension table if required.")
     execute_sql_file(engine, dim_path)
 
     logger.info("Loading GDP dimension records. Total submitted: %s.", len(dim_sector))
