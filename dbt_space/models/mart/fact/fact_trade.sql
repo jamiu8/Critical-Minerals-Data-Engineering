@@ -10,8 +10,8 @@
     'imports_ngn_m',
     'exports_fob_ngn_m',
     'trade_balance_ngn_m',
-    't.crude_oil_exports_ngn_m',
-    't.non_crude_oil_exports_ngn_m',
+    'crude_oil_exports_ngn_m',
+    'non_crude_oil_exports_ngn_m',
     'avg_qt_rate'
 ] %}
 
